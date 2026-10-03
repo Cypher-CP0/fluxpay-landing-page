@@ -1,42 +1,37 @@
 import type { Metadata, Viewport } from "next";
-import "@/styles/globals.css";
-import SmoothScroll from "@/components/animations/SmoothScroll";
+import localFont from "next/font/local";
+import { GeistSans } from "geist/font/sans";
+import SmoothScroll from "@/components/SmoothScroll";
+import Starfield from "@/components/Starfield";
+import "./globals.css";
+
+const instrument = localFont({
+  src: "./fonts/InstrumentSerif-Regular.woff2",
+  variable: "--font-instrument",
+  display: "swap",
+  weight: "400",
+});
 
 export const metadata: Metadata = {
-  title: "FluxPay — Non-custodial Crypto Payment Gateway",
-  description:
-    "Accept SOL, USDC, and USDT with settlement straight to your own wallet. Developer-first APIs, sub-second finality, signed webhooks, and stablecoin auto-swap.",
-  openGraph: {
-    title: "FluxPay — Non-custodial Crypto Payment Gateway",
-    description:
-      "Accept SOL, USDC, and USDT with settlement straight to your own wallet. Developer-first APIs, sub-second finality, and signed webhooks.",
-    type: "website",
-  },
+  title: "FluxPay | Non-custodial payments on Solana",
+  description: "Accept SOL, USDC or any SPL token. FluxPay settles in the coin you choose, straight to a wallet only you control.",
+  icons: { icon: "/favicon.svg" },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#05060B",
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#060a18",
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{ children: React.ReactNode }>) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap"
-          rel="stylesheet"
-        />
-      </head>
+    <html lang="en" className={`${instrument.variable} ${GeistSans.variable}`}>
       <body>
-        <SmoothScroll>{children}</SmoothScroll>
+        <Starfield />
+        <SmoothScroll />
+        {children}
       </body>
     </html>
   );
